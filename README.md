@@ -22,3 +22,9 @@ Open `index.html` (中文) or `en.html` (English) in a browser. No build, server
 - Author and topic links jump to the separate publications page with the correct filter
 
 Original academic content and illustrations are preserved from the supplied export; institutional review should precede publication.
+
+## V2
+- Homepage now includes four recent publication cards, generated from the existing bilingual publication index.
+- Each title opens the relevant filtered publication entry; the DOI link opens the original reference, and the section links to the complete bibliography.
+- The hero is reduced in height to make recent work more visible at typical desktop screen sizes.
+- Regenerate the homepage cards after editing the paper lists with `python3 scripts/update_home_publications.py`.
