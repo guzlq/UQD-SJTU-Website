@@ -10,7 +10,7 @@ import re
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
-LIMIT = 4
+LIMIT = 3
 START = "    <!-- recent-publications:start -->"
 END = "    <!-- recent-publications:end -->"
 
@@ -49,6 +49,16 @@ FIGURES = {
     },
 }
 
+# A clearly labeled typographic research preview is used when a verified
+# original figure is not available. It is never presented as scientific data.
+TOPICS = {
+    "10.1103/7xrr-b367": {
+        "formula": "VUV + MIR",
+        "zh": "正交双色场中的多光子干涉",
+        "en": "Multiphoton interference in orthogonal fields",
+    },
+}
+
 def papers(source):
     entries = re.findall(r'<article\b[^>]*\bclass="paper"[^>]*>.*?</article>', source, re.S)
     rows = []
@@ -81,13 +91,13 @@ def render(records, publication_page, language):
         href = escape(target, quote=True)
         doiurl = escape("https://doi.org/" + row["doi"], quote=True)
         visual = FIGURES.get(row["doi"])
-        figure_html = ""
+        description = row["brief"]
         if visual:
             assert (ROOT / visual["image"]).is_file(), f'Missing image for {row["doi"]}'
             labels = visual[language]
             imgpath = escape(visual["image"], quote=True)
             alt = escape(labels["alt"], quote=True)
-            caption = escape(labels["caption"])
+            description = escape(labels["caption"])
             credit = escape(labels["credit"])
             source = escape(visual["source"], quote=True)
             enlarge = "点击查看大图" if zh else "View full-size figure"
@@ -97,18 +107,35 @@ def render(records, publication_page, language):
                 <img src="{imgpath}" width="{visual["width"]}" height="{visual["height"]}" loading="lazy" decoding="async" alt="{alt}">
               </a>
               <figcaption>
-                <span class="recent-figure-caption">{caption}</span>
                 <a class="recent-figure-credit" href="{source}" target="_blank" rel="noopener noreferrer">{credit}<span aria-hidden="true"> ↗</span></a>
               </figcaption>
             </figure>'''
-        cards.append(f'''          <article class="recent-paper{' recent-paper-visual' if visual else ''}">{figure_html}
-            <div class="recent-journal" lang="en">{row["journal"]}</div>
+        else:
+            topic = TOPICS.get(row["doi"])
+            label = "研究主题 · 原图待补" if zh else "Research topic · Figure pending"
+            if topic:
+                topic_html = f'<strong lang="en">{escape(topic["formula"])}</strong><span>{escape(topic[language])}</span>'
+            else:
+                topic_html = f'<span>{row["brief"]}</span>'
+                description = ""
+            figure_html = f'''
+            <div class="recent-figure recent-topic-preview">
+              <div class="recent-topic-visual">{topic_html}</div>
+              <p class="recent-figure-note">{label}</p>
+            </div>'''
+        journal = row["journal"].replace("Physical Review Letters", "Phys. Rev. Lett.").replace("Physical Review A", "Phys. Rev. A")
+        author = re.sub(r"<[^>]+>", "", row["by"]).split(",", 1)[0].strip()
+        authors = f"{escape(author)} et al." if "," in row["by"] else escape(author)
+        cards.append(f'''          <article class="recent-paper">{figure_html}
+            <div class="recent-paper-body">
+            <div class="recent-journal" lang="en">{journal}</div>
             <h3 lang="en"><a href="{href}">{row["title"]}</a></h3>
-            <p class="recent-authors" lang="en">{row["by"]}</p>
-            <p class="recent-brief">{row["brief"]}</p>
+            <p class="recent-authors" lang="en">{authors}</p>
+            {f'<p class="recent-brief">{description}</p>' if description else ''}
             <div class="recent-actions">
               <a class="recent-detail" href="{href}">{detail}</a>
               <a class="recent-doi" href="{doiurl}" target="_blank" rel="noopener noreferrer" aria-label="{external}: {escape(row["doi"], quote=True)}">DOI<span aria-hidden="true">↗</span></a>
+            </div>
             </div>
           </article>''')
     return f'''{START}
