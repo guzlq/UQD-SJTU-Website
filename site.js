@@ -15,11 +15,10 @@ function transmission(energy, width) {
   const en = document.documentElement.lang === 'en';
   const t = (zh, english) => en ? english : zh;
   const mast = $('#mast'), menu = $('.hamburger');
-  const nav = all('nav a');
-  const sections = nav.map(a => $(a.hash));
   const langLinks = all('.lang');
   const url = new URLSearchParams(location.search);
-  let current = 'home';
+  let languageParams = () => new URLSearchParams();
+  let augmentLanguageParams = () => {};
   function setMenu(show) {
     menu.setAttribute('aria-expanded', String(show));
     mast.classList.toggle('expanded', show);
@@ -36,29 +35,14 @@ function transmission(energy, width) {
       setMenu(false); menu.focus();
     }
   });
-  function trackSection() {
-    mast.classList.toggle('solid', window.scrollY > 24);
-    let index = 0;
-    for(let i = 0; i < sections.length; i++){
-      if(sections[i].getBoundingClientRect().top <= mast.offsetHeight + Math.min(innerHeight*.26,180)) index=i;
-    }
-    if(scrollY + innerHeight >= document.documentElement.scrollHeight - 4) index = sections.length-1;
-    current = sections[index].id;
-    nav.forEach((item, i) => {
-      if(i===index) item.setAttribute('aria-current','location');
-      else item.removeAttribute('aria-current');
-    });
+  function trackHeader() {
+    mast.classList.toggle('solid', document.body.dataset.page !== 'home' || window.scrollY > 24);
   }
-  let pending=false;
-  addEventListener('scroll', () => {
-    if(pending) return;
-    pending=true;
-    requestAnimationFrame(() => { trackSection();pending=false; });
-  }, {passive:true});
-  addEventListener('resize', () => { if(innerWidth > 1000) setMenu(false);trackSection(); });
-  addEventListener('load', trackSection);
+  addEventListener('scroll', trackHeader, {passive:true});
+  addEventListener('resize', () => { if(innerWidth > 1000) setMenu(false); });
+  trackHeader();
 
-
+  if ($('#query')) {
   const papers=all('.paper'), filters=all('[data-author]'), query=$('#query');
   const topic=$('#topic-filter'),year=$('#year-filter'),joint=$('#joint');
   const previous=$('#previous-page'),next=$('#next-page'),pageSelect=$('#choose-page');
@@ -96,6 +80,7 @@ function transmission(energy, width) {
     else if(page>1) params.set('page',page);
     return params;
   }
+  languageParams = selections;
   function remember() {
     if(location.protocol==='file:') return;
     const p=selections();
@@ -167,6 +152,7 @@ function transmission(energy, width) {
   window.addEventListener('popstate',()=>{
     if(location.protocol!=='file:') {restore(new URLSearchParams(location.search));showPapers();}
   });
+  }
   const openDialog=id=>{
     const dialog = document.getElementById(id);
     dialog.showModal(); dialog.scrollTop=0;
@@ -180,20 +166,6 @@ function transmission(energy, width) {
     if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) dialog.close();
   }));
 
-  all('[data-papers],[data-author-link]').forEach(a=>a.addEventListener('click',e=>{
-    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    a.closest('dialog')?.close();
-    const p=new URLSearchParams();
-    if(a.dataset.authorLink) p.set('author',a.dataset.authorLink);
-    if(a.dataset.papers) p.set('topic',a.dataset.papers);
-    if(location.protocol!=='file:') {
-      try { history.pushState(null,'','?'+p.toString()+'#publications'); } catch {}
-    }
-    restore(p);showPapers();
-    filters.find(b=>b.dataset.author===author).focus({preventScroll:true});
-    $('#publications').scrollIntoView({block:'start'});
-  }));
   let timer;
   function notification(message) {
     const toast=$('.toast'); toast.textContent=message;
@@ -219,6 +191,7 @@ function transmission(energy, width) {
   }));
 
   const energy=$('#energy'), width=$('#width');
+  if(energy && width) {
   for(const slider of [energy,width]){
     if(url.has(slider.id) && Number.isFinite(Number(url.get(slider.id)))) slider.value = url.get(slider.id);
     slider.addEventListener('input',drawModel);
@@ -242,14 +215,18 @@ function transmission(energy, width) {
     width.setAttribute('aria-valuetext',$('#width-output').value);
   }
   $('#reset-lab').addEventListener('click',()=>{energy.value=width.value=.5;drawModel()});
-  drawModel(); trackSection();
+  drawModel();
+  augmentLanguageParams = p => {
+    if(+energy.value!==.5)p.set('energy',energy.value);
+    if(+width.value!==.5)p.set('width',width.value);
+  };
+  }
   langLinks.forEach(link=>{
-    const target = link.getAttribute('href');
+    const target=link.getAttribute('href');
     const update=()=>{
-      const p=selections();
-      if(+energy.value!==.5)p.set('energy',energy.value);
-      if(+width.value!==.5)p.set('width',width.value);
-      link.setAttribute('href',target+(p.toString()?'?'+p:'')+(current==='home'?'':'#'+current));
+      const p=languageParams();
+      augmentLanguageParams(p);
+      link.setAttribute('href', target+(p.toString()?'?'+p:''));
     };
     link.addEventListener('pointerdown',update);
     link.addEventListener('click',e=>{

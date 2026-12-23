@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#041129">
+  <title>Teaching Resources | Ultrafast Quantum Dynamics Group · Shanghai Jiao Tong University</title>
+  <meta name="description" content="School of Physics and Astronomy, Shanghai Jiao Tong University · We use theory and simulation to study atoms and molecules in intense laser fields and explore how to control electron motion on attosecond timescales.">
+  <link rel="alternate" hreflang="zh-CN" href="./teaching.html">
+  <link rel="alternate" hreflang="en" href="./teaching-en.html">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body class="page-inner" data-page="teaching">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header id="mast">
+    <div class="wrap bar">
+      <a class="brand" href="en.html" aria-label="Home"><img class="wordmark" width="575" height="58" src="assets/spa-logo.png" alt="School of Physics and Astronomy, Shanghai Jiao Tong University"></a>
+      <nav id="navigation" aria-label="Main navigation">
+          <a href="en.html">Home</a>
+          <a href="research-en.html">Research</a>
+          <a href="team-en.html">People</a>
+          <a href="publications-en.html">Publications</a>
+          <a href="teaching-en.html" aria-current="page">Teaching</a>
+          <a href="contact-en.html">Contact</a>
+      </nav>
+      <div class="utilities">
+        <div class="language" aria-label="Language">
+          <svg aria-hidden="true" class="i i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <a class="lang" href="teaching.html" lang="zh-CN" hreflang="zh-CN" >中文</a>
+          <span aria-hidden="true">/</span>
+          <a class="lang" href="teaching-en.html" lang="en" hreflang="en" aria-current="true">EN</a>
+        </div>
+        <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="page-banner">
+      <div class="wrap">
+        <p class="page-brand">Ultrafast Quantum Dynamics Group · SJTU</p>
+        <h1>Teaching Resources</h1>
+        
+      </div>
+    </div>
+    <section id="teaching" class="block">
+      <div class="wrap">
+        <div class="lessons">
+          <div class="course-list">
+            <article class="course">
+              <h3>Quantum Mechanics I</h3>
+              <p>Start with wave functions and measurement. Solve the Schrödinger equation in wells and across barriers to understand bound states, scattering and tunneling.</p>
+              <a class="text-action" href="https://tpc.physics.sjtu.edu.cn/syllabus/2018a/PH254%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6I%EF%BC%88%E6%A0%87%E5%87%86%E7%8F%AD%EF%BC%89.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5H14l5.5 5.6v13.4h-15Z M14 2.5V8h5.5 M8 12h8 M8 16h6"/></svg>Archived syllabus <small>PDF · 中文</small></a>
+            </article>
+            <article class="course">
+              <h3>Quantum Mechanics II</h3>
+              <p>Compare perturbation theory, the variational method, WKB and adiabatic approximations in applications to atomic spectra, molecular states and tunneling ionization.</p>
+              <a class="text-action" href="https://tpc.physics.sjtu.edu.cn/syllabus/2016a/PH364%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6II.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="i i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5H14l5.5 5.6v13.4h-15Z M14 2.5V8h5.5 M8 12h8 M8 16h6"/></svg>Archived syllabus <small>PDF · 中文</small></a>
+            </article>
+          </div>
+          <article class="lab">
+            <div class="eyebrow">Interactive demonstration</div>
+            <h3>Quantum tunneling</h3>
+            <p>An electron meets a rectangular barrier of height 1 eV. Vary its energy and the barrier width to explore transmission.</p>
+            <div class="lab-head"><span>Transmission <i>T</i></span><output id="transmission" for="energy width"></output></div>
+            <svg id="curve" role="img" aria-label="Electron transmission probability as a function of energy" viewBox="0 0 380 146">
+              <g class="grid" stroke="currentColor" stroke-width=".8"><path d="M29 11H366M29 63.5H366M29 116H366"/><path stroke-dasharray="3 4" d="M197.5 11V116"/></g>
+              <g fill="currentColor" font-size="11.5" font-family="Arial,sans-serif">
+                <text x="8" y="15">1</text><text x="2" y="67">0.5</text><text x="8" y="120">0</text>
+                <text x="29" y="135" text-anchor="middle">0</text><text x="197.5" y="135" text-anchor="middle">1</text><text x="366" y="135" text-anchor="middle">2</text><text x="285" y="135" text-anchor="middle">E (eV)</text>
+              </g>
+              <path id="trace" stroke="#63dbff" stroke-width="2.2" fill="none"/>
+              <path stroke="#ffaa68" stroke-width="1.25" id="line" stroke-dasharray="3 3"/>
+              <circle id="point" fill="#ffaa68" stroke="#fff" r="4"/>
+            </svg>
+            <div class="parameter"><label for="energy">Energy E</label><input id="energy" type="range" min="0.05" max="2" step="0.01" value="0.50"><output for="energy" id="energy-output">0.50 eV</output></div>
+            <div class="parameter"><label for="width">Width a</label><input id="width" type="range" min="0.10" max="1.50" step="0.01" value="0.50"><output for="width" id="width-output">0.50 nm</output></div>
+            <div class="lab-actions"><button data-open="model" aria-haspopup="dialog">Model and equations</button><button id="reset-lab">Reset</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footbar">
+        <a href="https://www.physics.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer"><img class="wordmark" width="575" height="58" src="assets/spa-logo.png" alt="School of Physics and Astronomy, Shanghai Jiao Tong University"></a>
+        <div><a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener noreferrer">SJTU</a><a href="https://llp.sjtu.edu.cn/Web/FacultyDateil/78?idd=27" target="_blank" rel="noopener noreferrer">Key Laboratory for Laser Plasmas</a><a href="#main">Back to top</a></div>
+      </div>
+      <div class="fine"><span>© 2026 Ultrafast Quantum Dynamics Group</span><span>The cover and research illustrations are artistic interpretations.</span></div>
+    </div>
+  </footer>
+  <dialog id="model" aria-labelledby="model-title">
+    <button type="button" class="dismiss" aria-label="Close" data-close><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <div class="dialog-body">
+      <h2 id="model-title">One-dimensional barrier</h2>
+      <p>The potential is V₀ = 1 eV for 0 &lt; x &lt; a and zero outside. An electron of mass mₑ is incident from the left with no incoming wave from the right. Matching the wave function and its derivative at both boundaries gives the transmission probability.</p>
+      <div class="equations">
+        <div><i>E &lt; V₀</i><span>T⁻¹ = 1 + V₀² sinh²(κa) / [4E(V₀ − E)]</span></div>
+        <div><i>E = V₀</i><span>T⁻¹ = 1 + mₑV₀a² / (2ℏ²)</span></div>
+        <div><i>E &gt; V₀</i><span>T⁻¹ = 1 + V₀² sin²(ka) / [4E(E − V₀)]</span></div>
+      </div>
+      <p>κ = √[2mₑ(V₀ − E)] / ℏ, &nbsp; k = √[2mₑ(E − V₀)] / ℏ.</p>
+      <p>Below the barrier and for κa much larger than one, transmission falls exponentially with width. Above the barrier, interference between reflections at the two interfaces can still reduce transmission below unity.</p>
+    </div>
+  </dialog>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

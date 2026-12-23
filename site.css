@@ -495,3 +495,55 @@ html[lang="en"] .mail-row>span{width:6.1rem}
  .teacher{break-inside:avoid}
  .mail-row>span,.mail-row .faculty-email{color:#081a36}
 }
+
+/* V1 — true multi-page information architecture. */
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;min-width:0}
+main:focus{outline:none}
+.page-inner #mast{background:#04142dfc;border-bottom:1px solid #55759a45}
+.page-banner{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#071b36;padding:calc(var(--nav) + clamp(36px,4.8vw,82px)) 0 clamp(36px,4.5vw,76px)}
+.page-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#021128 10%,#061a32de 54%,#061a32a8),url("assets/wavepacket.jpg") center 54%/cover}
+.page-banner .wrap{max-width:1330px}
+.page-brand{font-size:clamp(.875rem,1.04vw,1.03rem);font-weight:550;letter-spacing:.075em;color:#a8d9f1;margin-bottom:1rem}
+.page-banner h1,html[lang="en"] .page-banner h1{font-size:clamp(2.3rem,3.55vw,3.75rem);font-weight:650;line-height:1.22;letter-spacing:-.018em;text-shadow:none}
+.page-translation{margin-top:.65rem;font-size:1.1rem;color:#c2d9ef;letter-spacing:.04em}
+.page-inner .block,.page-inner #research{padding-block:clamp(36px,4vw,70px)}
+.page-inner .topics,.page-inner .faculty-grid,.page-inner .lessons{margin-top:0}
+.page-inner #group,.page-inner #teaching{background:#f6f8fc;min-height:44vh}
+.page-inner .topic{padding:0 0 1.2rem;background:#fff;border:1px solid #dfe7ef;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #172f4d08}
+.page-inner .topic .art{border-radius:0;aspect-ratio:1.65}
+.page-inner .topic h3,.page-inner .topic p{margin-inline:1.3rem}
+.page-inner .teacher{border-radius:14px;box-shadow:0 8px 26px #102b4d08}
+.page-inner .titlebar{justify-content:flex-start}
+.page-inner .finder{width:min(100%,37rem);max-width:none}
+.page-inner #contact{background:#f6f8fc;color:var(--ink)}
+.page-inner .contact-body{border:0;padding-bottom:0;gap:clamp(20px,4vw,56px);max-width:1080px;align-items:stretch}
+.page-inner .contact-body>div,.page-inner .contact-body address{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3vw,42px);box-shadow:0 7px 28px #122c4a08}
+.page-inner .contact-body p{color:#314b64;margin-top:0;max-width:none}
+.page-inner .mail-row>span{color:var(--ink)}
+.page-inner .mail-row .faculty-email,.page-inner .mail-row .icon-btn{color:#145cac}
+.page-inner .mail-row .faculty-email:hover,.page-inner .mail-row .icon-btn:hover{color:#082b53}
+.page-inner .contact-body address small{color:#576e85}
+.page-inner address>div>.i{color:#1b6bb2}
+.page-inner .address-title{margin-top:0}
+.page-home #home{min-height:clamp(535px,calc(100svh - 135px),900px)}
+.page-home #home::after{background:linear-gradient(90deg,#020f26e6 0%,#06152eaf 35%,#06152e31 70%),linear-gradient(0deg,#020e2566,transparent 32%)}
+.byline a{color:#a3e2ff;font-weight:550;letter-spacing:.075em;line-height:1.5;position:relative}
+.byline a:hover{color:white;text-decoration:underline;text-underline-offset:.34em}
+.site-footer{padding:1.6rem 0 1.4rem}
+.site-footer .footbar{margin:0 0 1.15rem}
+.site-footer .fine{padding-top:1rem;border-top:1px solid #ffffff24}
+@media(max-width:760px){
+  .page-banner{padding:calc(var(--nav) + 30px) 0 30px}
+  .page-banner h1,html[lang="en"] .page-banner h1{font-size:2.45rem}
+  .page-inner .contact-body{grid-template-columns:1fr}
+  .page-home #home{min-height:max(620px,calc(100svh - 85px))}
+  .page-home #home::after{background:linear-gradient(90deg,#020e25e6,#06152e9c 85%),linear-gradient(0deg,#020e25,transparent 45%)}
+  .site-footer .footbar{margin-bottom:.8rem}
+}
+@media print{
+  .page-banner{padding:1rem 0;background:white;color:#071c38}
+  .page-banner::before{display:none}
+  .page-brand,.page-translation{color:#475c72}
+  .page-home #home{min-height:0}
+}
