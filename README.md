@@ -28,3 +28,9 @@ Original academic content and illustrations are preserved from the supplied expo
 - Each title opens the relevant filtered publication entry; the DOI link opens the original reference, and the section links to the complete bibliography.
 - The hero is reduced in height to make recent work more visible at typical desktop screen sizes.
 - Regenerate the homepage cards after editing the paper lists with `python3 scripts/update_home_publications.py`.
+
+## V3
+- Two of the recent-paper cards have locally stored, clickable research visuals with bilingual captions and direct source links.
+- Spin holography: unchanged figure content cropped from the original Figure 1 on page 5 of [the article PDF](https://arxiv.org/pdf/2607.18118#page=5), Chen et al., Phys. Rev. A 114, 043105 (2026), © 2026 APS.
+- Photon statistics: [HUST's official research-news illustration](https://news.hust.edu.cn/info/1003/59777.htm), labeled as a research illustration (not asserted to be a figure from the PRL article).
+- Curated image metadata lives in `FIGURES` in the homepage generation script. Other cards retain their abstracts and DOI links until verified paper figures are available. Check author/publisher reuse permission before public deployment.

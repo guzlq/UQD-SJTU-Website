@@ -584,3 +584,28 @@ main:focus{outline:none}
   .recent-section{background:#fff;padding:1.2rem 0}
   .recent-paper{break-inside:avoid;box-shadow:none}
 }
+
+/* V3 — real research graphics remain uncropped and legible, with source links. */
+.recent-paper-visual{padding-top:clamp(1rem,1.45vw,1.45rem)}
+.recent-figure{margin:0 0 1.32rem}
+.recent-figure-image{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/1;min-height:0;background:#fff;border:1px solid #e0e7ef;border-radius:7px;overflow:hidden;cursor:zoom-in;transition:border-color .2s,box-shadow .2s}
+.recent-figure-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;transition:opacity .2s}
+.recent-figure-image:hover{border-color:#7aaedf;box-shadow:0 0 0 3px #1676c510}
+.recent-figure-image:hover img{opacity:.92}
+.recent-figure figcaption{display:grid;gap:.35rem;padding:.8rem .1rem 0;line-height:1.55}
+.recent-figure-caption{font-size:.86rem;color:#344f6b}
+.recent-figure-credit{font-size:.76rem;line-height:1.6;color:#536f88;justify-self:start;text-decoration:underline;text-decoration-color:#aebed0;text-underline-offset:3px}
+.recent-figure-credit:hover{color:#064984;text-decoration-color:currentColor}
+@media(min-width:761px){
+  .recent-paper-visual .recent-figure{display:flex;flex-direction:column;flex:1 0 auto;margin-bottom:1.1rem}
+  .recent-paper-visual .recent-figure figcaption{min-height:5.3rem}
+  .recent-paper-visual .recent-journal{margin-top:auto}
+}
+@media(max-width:760px){
+  .recent-figure-image{aspect-ratio:1.8/1}
+  .recent-figure{margin-bottom:1rem}
+}
+@media print{
+  .recent-figure-image{border-color:#ddd}
+  .recent-figure-image img{max-height:180px}
+}

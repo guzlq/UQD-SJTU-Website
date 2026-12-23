@@ -14,6 +14,41 @@ LIMIT = 4
 START = "    <!-- recent-publications:start -->"
 END = "    <!-- recent-publications:end -->"
 
+# Curated visual assets are keyed by DOI, not by their position on the homepage.
+# Only include a figure after its source and article identity have been checked.
+FIGURES = {
+    "10.1103/qygr-6xcg": {
+        "image": "assets/publications/photon-statistics-hust.png",
+        "width": 835, "height": 547,
+        "source": "https://news.hust.edu.cn/info/1003/59777.htm",
+        "zh": {
+            "alt": "经典与非经典探测光驱动的阿秒光电子干涉对比示意图",
+            "caption": "不同光子统计的探测光使光电子干涉出现额外的时间延迟。",
+            "credit": "研究示意图 · 华中科技大学新闻网，图 1",
+        },
+        "en": {
+            "alt": "Comparison of attosecond photoelectron interferometry driven by classical and nonclassical probe light",
+            "caption": "Photon statistics of the probe light introduce an additional delay in photoelectron interferometry.",
+            "credit": "Research illustration · HUST News, Fig. 1",
+        },
+    },
+    "10.1103/ggyg-2vr9": {
+        "image": "assets/publications/spin-holography-fig1.jpg",
+        "width": 1040, "height": 520,
+        "source": "https://arxiv.org/pdf/2607.18118#page=5",
+        "zh": {
+            "alt": "He⁺ 与 Xe 的光电子动量分布及自旋极化纹理，比较 TDSE 与 CQSFA 计算结果",
+            "caption": "对比 He⁺、Xe 的光电子动量分布和自旋纹理，展示 TDSE 与 CQSFA 计算所揭示的靶依赖性。",
+            "credit": "论文原图 · Chen et al., Fig. 1 · © 2026 APS",
+        },
+        "en": {
+            "alt": "Photoelectron momentum distributions and spin polarization textures for He⁺ and Xe from TDSE and CQSFA calculations",
+            "caption": "TDSE and CQSFA momentum maps and spin textures reveal target-dependent polarization in He⁺ and Xe.",
+            "credit": "Original figure · Chen et al., Fig. 1 · © 2026 APS",
+        },
+    },
+}
+
 def papers(source):
     entries = re.findall(r'<article\b[^>]*\bclass="paper"[^>]*>.*?</article>', source, re.S)
     rows = []
@@ -45,7 +80,28 @@ def render(records, publication_page, language):
         target = f'{publication_page}?q={quote(row["doi"], safe="")}#{row["id"]}'
         href = escape(target, quote=True)
         doiurl = escape("https://doi.org/" + row["doi"], quote=True)
-        cards.append(f'''          <article class="recent-paper">
+        visual = FIGURES.get(row["doi"])
+        figure_html = ""
+        if visual:
+            assert (ROOT / visual["image"]).is_file(), f'Missing image for {row["doi"]}'
+            labels = visual[language]
+            imgpath = escape(visual["image"], quote=True)
+            alt = escape(labels["alt"], quote=True)
+            caption = escape(labels["caption"])
+            credit = escape(labels["credit"])
+            source = escape(visual["source"], quote=True)
+            enlarge = "点击查看大图" if zh else "View full-size figure"
+            figure_html = f'''
+            <figure class="recent-figure">
+              <a class="recent-figure-image" href="{imgpath}" target="_blank" rel="noopener noreferrer" aria-label="{enlarge}: {alt}">
+                <img src="{imgpath}" width="{visual["width"]}" height="{visual["height"]}" loading="lazy" decoding="async" alt="{alt}">
+              </a>
+              <figcaption>
+                <span class="recent-figure-caption">{caption}</span>
+                <a class="recent-figure-credit" href="{source}" target="_blank" rel="noopener noreferrer">{credit}<span aria-hidden="true"> ↗</span></a>
+              </figcaption>
+            </figure>'''
+        cards.append(f'''          <article class="recent-paper{' recent-paper-visual' if visual else ''}">{figure_html}
             <div class="recent-journal" lang="en">{row["journal"]}</div>
             <h3 lang="en"><a href="{href}">{row["title"]}</a></h3>
             <p class="recent-authors" lang="en">{row["by"]}</p>
