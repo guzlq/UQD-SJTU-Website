@@ -39,3 +39,8 @@ Original academic content and illustrations are preserved from the supplied expo
 - Show only the three most recent papers on the bilingual homepage, with a three-column layout on desktops, two columns on tablets and one on phones.
 - A 16:10 media field, compact paper details, and aligned card actions preserve the complete figures without stretching or clipping.
 - The third paper has a clearly labeled topic preview rather than an invented research figure. All 63 original entries remain on the publications page.
+
+## V5
+- Use a research-news tile layout: three evenly sized cards, a 3:2 research graphic field, and a compact deep-blue headline panel with English paper titles and linked journal references.
+- Image credits remain visible, and the original graphic still opens at full size. Desktop headlines use up to three lines; their full titles and paper details are available via hover and the title link.
+- The third tile retains an explicitly labelled text-based research topic until its original result figure is supplied.

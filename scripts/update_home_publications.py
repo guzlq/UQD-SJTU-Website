@@ -81,9 +81,8 @@ def papers(source):
 def render(records, publication_page, language):
     zh = language == "zh"
     heading = "近期论文" if zh else "Recent publications"
-    subheading = '<span lang="en">Recent Publications</span>' if zh else ''
-    more = f"查看全部 {len(records)} 篇论文" if zh else f"View all {len(records)} publications"
-    detail = "论文详情" if zh else "Publication details"
+    more = "查看更多" if zh else "View more"
+    more_label = f"查看全部 {len(records)} 篇论文" if zh else f"View all {len(records)} publications"
     external = "查看 DOI 原文" if zh else "Read via DOI"
     cards = []
     for row in records[:LIMIT]:
@@ -91,14 +90,13 @@ def render(records, publication_page, language):
         href = escape(target, quote=True)
         doiurl = escape("https://doi.org/" + row["doi"], quote=True)
         visual = FIGURES.get(row["doi"])
-        description = row["brief"]
         if visual:
             assert (ROOT / visual["image"]).is_file(), f'Missing image for {row["doi"]}'
             labels = visual[language]
             imgpath = escape(visual["image"], quote=True)
             alt = escape(labels["alt"], quote=True)
-            description = escape(labels["caption"])
             credit = escape(labels["credit"])
+            caption = escape(labels["caption"], quote=True)
             source = escape(visual["source"], quote=True)
             enlarge = "点击查看大图" if zh else "View full-size figure"
             figure_html = f'''
@@ -106,7 +104,7 @@ def render(records, publication_page, language):
               <a class="recent-figure-image" href="{imgpath}" target="_blank" rel="noopener noreferrer" aria-label="{enlarge}: {alt}">
                 <img src="{imgpath}" width="{visual["width"]}" height="{visual["height"]}" loading="lazy" decoding="async" alt="{alt}">
               </a>
-              <figcaption>
+              <figcaption title="{caption}">
                 <a class="recent-figure-credit" href="{source}" target="_blank" rel="noopener noreferrer">{credit}<span aria-hidden="true"> ↗</span></a>
               </figcaption>
             </figure>'''
@@ -114,36 +112,28 @@ def render(records, publication_page, language):
             topic = TOPICS.get(row["doi"])
             label = "研究主题 · 原图待补" if zh else "Research topic · Figure pending"
             if topic:
-                topic_html = f'<strong lang="en">{escape(topic["formula"])}</strong><span>{escape(topic[language])}</span>'
+                topic_html = f'<strong lang="en">{escape(topic["formula"])}</strong><span lang="en">{escape(topic["en"])}</span>'
             else:
                 topic_html = f'<span>{row["brief"]}</span>'
-                description = ""
             figure_html = f'''
             <div class="recent-figure recent-topic-preview">
               <div class="recent-topic-visual">{topic_html}</div>
               <p class="recent-figure-note">{label}</p>
             </div>'''
         journal = row["journal"].replace("Physical Review Letters", "Phys. Rev. Lett.").replace("Physical Review A", "Phys. Rev. A")
-        author = re.sub(r"<[^>]+>", "", row["by"]).split(",", 1)[0].strip()
-        authors = f"{escape(author)} et al." if "," in row["by"] else escape(author)
+        title_text = escape(re.sub(r"<[^>]+>", "", row["title"]), quote=True)
         cards.append(f'''          <article class="recent-paper">{figure_html}
             <div class="recent-paper-body">
-            <div class="recent-journal" lang="en">{journal}</div>
-            <h3 lang="en"><a href="{href}">{row["title"]}</a></h3>
-            <p class="recent-authors" lang="en">{authors}</p>
-            {f'<p class="recent-brief">{description}</p>' if description else ''}
-            <div class="recent-actions">
-              <a class="recent-detail" href="{href}">{detail}</a>
-              <a class="recent-doi" href="{doiurl}" target="_blank" rel="noopener noreferrer" aria-label="{external}: {escape(row["doi"], quote=True)}">DOI<span aria-hidden="true">↗</span></a>
-            </div>
+              <h3 lang="en"><a href="{href}" title="{title_text}">{row["title"]}</a></h3>
+              <a class="recent-journal" href="{doiurl}" target="_blank" rel="noopener noreferrer" aria-label="{external}: {escape(row["doi"], quote=True)}" lang="en">{journal}<span aria-hidden="true">↗</span></a>
             </div>
           </article>''')
     return f'''{START}
     <section id="recent-publications" class="recent-section" aria-labelledby="recent-heading">
       <div class="wrap">
         <div class="recent-header">
-          <h2 id="recent-heading" class="heading">{heading}{subheading}</h2>
-          <a class="all-publications" href="{publication_page}">{more}</a>
+          <h2 id="recent-heading" class="heading">{heading}</h2>
+          <a class="all-publications" href="{publication_page}" aria-label="{more_label}">{more}<span aria-hidden="true">+</span></a>
         </div>
         <div class="recent-grid">
 {chr(10).join(cards)}
