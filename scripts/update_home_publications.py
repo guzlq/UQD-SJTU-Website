@@ -47,6 +47,21 @@ FIGURES = {
             "credit": "Original figure · Chen et al., Fig. 1 · © 2026 APS",
         },
     },
+    "10.1103/7xrr-b367": {
+        "image": "assets/publications/paper-3-aps-fig2.jpg",
+        "width": 920, "height": 556,
+        "source": "https://journals.aps.org/pra/abstract/10.1103/7xrr-b367",
+        "zh": {
+            "alt": "正交 VUV-MIR 双色场不同相对相位下的低能光电子二维动量分布",
+            "caption": "调节正交 VUV-MIR 双色场的相对相位，可显著改变低能光电子动量分布的发射方向与不对称性。",
+            "credit": "论文原图 · Zhou et al., Fig. 2 · © 2026 APS",
+        },
+        "en": {
+            "alt": "Phase-dependent low-energy photoelectron momentum distributions in orthogonal VUV-MIR fields",
+            "caption": "Varying the relative phase of orthogonal VUV-MIR fields steers the emission asymmetry of low-energy photoelectrons.",
+            "credit": "Original figure · Zhou et al., Fig. 2 · © 2026 APS",
+        },
+    },
 }
 
 # A clearly labeled typographic research preview is used when a verified

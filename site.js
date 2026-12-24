@@ -176,6 +176,21 @@ function transmission(energy, width) {
       memberPreview.showModal();
     }));
   }
+  const figurePreview = $('#figure-preview');
+  if (figurePreview) {
+    const figImg = $('#fig-preview-img');
+    const figTitle = $('#fig-preview-title');
+    const figCredit = $('#fig-preview-credit');
+    const figSource = $('#fig-preview-source');
+    all('[data-fig-src]').forEach(b => b.addEventListener('click', () => {
+      figImg.src = b.dataset.figSrc;
+      figImg.alt = b.dataset.figTitle || '';
+      figTitle.textContent = b.dataset.figTitle || '';
+      figCredit.textContent = b.dataset.figCredit || '';
+      figSource.href = b.dataset.figSource || '#';
+      figurePreview.showModal();
+    }));
+  }
   all('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
   all('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{
     if(e.target!==dialog) return;
