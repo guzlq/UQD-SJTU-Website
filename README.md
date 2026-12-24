@@ -66,3 +66,7 @@ Original academic content and illustrations are preserved from the supplied expo
 ## V10
 - Simplified the bilingual publications UI (`publications.html`, `publications-en.html`, `site.js`) by removing the scope paragraph, author tab filter bar, group-coauthorship checkbox, inline figure credit captions beneath thumbnails, and trailing year suffix on topic kickers (while preserving `?author=` URL filtering from team links and source attribution inside the full-size figure lightbox).
 - Removed numeric paper counts from the faculty "Papers / 代表论文" links on `team.html` and `team-en.html`.
+
+## V11
+- Redesigned `research.html` and `research-en.html` into a concise 4-pillar editorial layout (`site.css`): Attosecond Electron Dynamics & Ab Initio Many-Electron Theory, Strong-Field Ionization / Coherent Control & Spin Holography, Ultrafast Molecular Dynamics & High-Order Harmonics, and Strong-Field QED & Beyond-Dipole Physics, each paired with a published figure from the group's work and direct links to the filtered publications list.
+- Simplified Prof. Feng He's title on `team.html` and `team-en.html` to `教授` / `Professor`.
