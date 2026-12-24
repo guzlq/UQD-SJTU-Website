@@ -1725,3 +1725,121 @@ math{
 @media(max-width:760px){
   .course-grid{grid-template-columns:1fr;gap:24px}
 }
+
+/* V13 — Pure-white academic hairline contact page */
+.page-inner #contact{
+  background:#fff;
+}
+.contact-layout{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(42px,4.6vw,64px);
+}
+.contact-lead{
+  font-size:.96rem;
+  line-height:1.78;
+  color:#41566c;
+  margin:0 0 1.4rem;
+}
+.contact-list{
+  border-top:1px solid #d5dfe9;
+}
+.contact-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1rem 0;
+  border-bottom:1px solid #e4ebf2;
+}
+.contact-person{
+  display:flex;
+  align-items:baseline;
+  gap:.65rem;
+  flex-wrap:wrap;
+}
+.contact-person strong{
+  font-size:1.05rem;
+  font-weight:660;
+  color:var(--ink);
+}
+.contact-person span{
+  font-size:.86rem;
+  color:#5c728a;
+}
+.contact-email{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+}
+.contact-email .faculty-email{
+  font-size:.94rem;
+  font-weight:540;
+  color:#0a548d;
+  text-decoration:underline;
+  text-underline-offset:.22em;
+  text-decoration-color:rgba(10,84,141,.35);
+}
+.contact-email .faculty-email:hover{
+  color:#063a64;
+  text-decoration-color:#063a64;
+}
+.contact-email .icon-btn{
+  width:30px;
+  height:30px;
+  border:none;
+  background:transparent;
+  color:#5b738c;
+  border-radius:3px;
+}
+.contact-email .icon-btn:hover{
+  color:#0a548d;
+  background:#eef4fa;
+}
+.contact-address{
+  font-style:normal;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(24px,4vw,64px);
+}
+.contact-address > .contact-addr-item{
+  display:block;
+  padding-left:1.15rem;
+  border-left:2.5px solid #cbd7e4;
+}
+.contact-addr-label{
+  font-size:.76rem;
+  font-weight:640;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#58708a;
+  margin:0 0 .4rem;
+}
+.contact-addr-item p{
+  font-size:.96rem;
+  line-height:1.8;
+  color:#2b4057;
+  margin:0;
+}
+.contact-addr-item a{
+  color:#0a548d;
+  font-weight:560;
+  text-decoration:underline;
+  text-underline-offset:.2em;
+  text-decoration-color:rgba(10,84,141,.35);
+}
+.contact-addr-item a:hover{
+  color:#063a64;
+}
+.contact-addr-item span{
+  display:block;
+  font-size:.86rem;
+  color:#5c728a;
+  margin-top:.15rem;
+}
+@media(max-width:760px){
+  .contact-address{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:540px){
+  .contact-row{flex-direction:column;align-items:flex-start;gap:.4rem}
+}
