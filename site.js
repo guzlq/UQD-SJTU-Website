@@ -159,6 +159,23 @@ function transmission(energy, width) {
   };
   all('[data-topic]').forEach(b=>b.addEventListener('click',()=>openDialog('about-'+b.dataset.topic)));
   all('[data-open]').forEach(b=>b.addEventListener('click',()=>openDialog(b.dataset.open)));
+  const memberPreview = $('#member-preview');
+  if (memberPreview) {
+    const previewImg = $('#preview-img');
+    const previewName = $('#preview-name');
+    const previewEn = $('#preview-en');
+    const previewRole = $('#preview-role');
+    all('[data-preview-src]').forEach(b => b.addEventListener('click', () => {
+      const badge = b.closest('.member-card')?.querySelector('.member-badge');
+      previewImg.src = b.dataset.previewSrc;
+      previewImg.alt = b.dataset.previewName || '';
+      previewName.textContent = b.dataset.previewName || '';
+      previewEn.textContent = b.dataset.previewEn || '';
+      previewRole.textContent = b.dataset.previewRole || '';
+      previewRole.className = badge ? badge.className : 'member-badge';
+      memberPreview.showModal();
+    }));
+  }
   all('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
   all('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{
     if(e.target!==dialog) return;

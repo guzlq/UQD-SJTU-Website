@@ -44,3 +44,8 @@ Original academic content and illustrations are preserved from the supplied expo
 - Use a research-news tile layout: three evenly sized cards, a 3:2 research graphic field, and a compact deep-blue headline panel with English paper titles and linked journal references.
 - Image credits remain visible, and the original graphic still opens at full size. Desktop headlines use up to three lines; their full titles and paper details are available via hover and the title link.
 - The third tile retains an explicitly labelled text-based research topic until its original result figure is supplied.
+
+## V6
+- Expanded the bilingual Research Team pages (`team.html`, `team-en.html`) with 17 additional members organized into dedicated sections: Visiting Scholars (1), Graduate Students (2), Former Postdoctoral Fellows (2), and Alumni (12 PhD & Master graduates, reverse-chronological).
+- Processed and stored all 17 member portraits under `assets/members/` as uniformly cropped 4:5 progressive JPEGs, displayed in a clean borderless 6-column academic roster with a native `<dialog>` portrait preview lightbox (`site.js`) and section anchor navigation.
+- Streamlined the bilingual homepage hero (`index.html`, `en.html`) by removing the redundant faculty byline above the main title, added a subtle dual-wave SVG backdrop for text-only recent publication tiles (`scripts/update_home_publications.py`), and refined glassmorphic navigation, card elevation, and teaching/research styling across `site.css`.

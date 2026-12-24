@@ -112,7 +112,22 @@ def render(records, publication_page, language):
             topic = TOPICS.get(row["doi"])
             label = "研究主题 · 原图待补" if zh else "Research topic · Figure pending"
             if topic:
-                topic_html = f'<strong lang="en">{escape(topic["formula"])}</strong><span lang="en">{escape(topic["en"])}</span>'
+                wave_svg = (
+                    '<svg class="recent-topic-wave" aria-hidden="true" viewBox="0 0 360 220" preserveAspectRatio="none">'
+                    '<defs><linearGradient id="uqd-w1" x1="0" y1="0" x2="1" y2="0">'
+                    '<stop offset="0%" stop-color="#1162ce" stop-opacity="0"/>'
+                    '<stop offset="50%" stop-color="#1162ce" stop-opacity=".35"/>'
+                    '<stop offset="100%" stop-color="#1162ce" stop-opacity="0"/>'
+                    '</linearGradient><linearGradient id="uqd-w2" x1="0" y1="0" x2="1" y2="0">'
+                    '<stop offset="0%" stop-color="#38b6ff" stop-opacity="0"/>'
+                    '<stop offset="50%" stop-color="#38b6ff" stop-opacity=".42"/>'
+                    '<stop offset="100%" stop-color="#38b6ff" stop-opacity="0"/>'
+                    '</linearGradient></defs>'
+                    '<path d="M0 110 C45 45, 90 175, 135 110 C180 45, 225 175, 270 110 C315 45, 340 135, 360 110" fill="none" stroke="url(#uqd-w1)" stroke-width="2.2"/>'
+                    '<path d="M0 110 C60 165, 120 55, 180 110 C240 165, 300 55, 360 110" fill="none" stroke="url(#uqd-w2)" stroke-width="1.8" stroke-dasharray="5 4"/>'
+                    '</svg>'
+                )
+                topic_html = f'{wave_svg}<strong lang="en">{escape(topic["formula"])}</strong><span lang="en">{escape(topic["en"])}</span>'
             else:
                 topic_html = f'<span>{row["brief"]}</span>'
             figure_html = f'''
