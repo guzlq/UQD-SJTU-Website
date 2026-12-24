@@ -1453,3 +1453,275 @@ dialog.figure-preview{
 @media print{
   .research-area{grid-template-columns:220px minmax(0,1fr);gap:20px;break-inside:avoid}
 }
+
+/* V12 — Clean academic teaching page & light scientific tunneling instrument */
+.page-inner #teaching{
+  background:#fff;
+}
+.teaching-section + .teaching-section{
+  margin-top:clamp(46px,4.8vw,74px);
+}
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(28px,4vw,64px);
+}
+.course-item{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding-left:1.15rem;
+  border-left:2.5px solid #cbd7e4;
+}
+.course-code{
+  font-size:.75rem;
+  font-weight:640;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#58708a;
+  margin-bottom:.35rem;
+}
+.course-item h3{
+  font-size:clamp(1.26rem,1.65vw,1.5rem);
+  font-weight:680;
+  line-height:1.32;
+  color:var(--ink);
+  margin:0 0 .55rem;
+}
+.course-item p{
+  font-size:.96rem;
+  line-height:1.8;
+  color:#3c5066;
+  margin:0 0 .9rem;
+}
+.teaching-link{
+  margin-top:auto;
+  font-size:.92rem;
+  font-weight:600;
+  color:#0a548d;
+  text-decoration:underline;
+  text-underline-offset:.22em;
+  text-decoration-color:rgba(10,84,141,.38);
+}
+.teaching-link:hover{
+  color:#063a64;
+  text-decoration-color:#063a64;
+}
+.tunnel-lab{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(24px,3.6vw,52px);
+  align-items:center;
+  padding:clamp(22px,2.6vw,34px);
+  background:#f8fafd;
+  border:1px solid #d9e3ee;
+  border-radius:4px;
+}
+.lab-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 1.8rem;
+  border-bottom:1px solid #d5dfe9;
+  margin-bottom:1.4rem;
+}
+.lab-tabs [role="tab"]{
+  position:relative;
+  padding:.55rem 0 .85rem;
+  font-size:.94rem;
+  font-weight:540;
+  color:#526982;
+}
+.lab-tabs [role="tab"]:hover{
+  color:#0a548d;
+}
+.lab-tabs [role="tab"][aria-selected="true"]{
+  color:#0a548d;
+  font-weight:660;
+}
+.lab-tabs [role="tab"][aria-selected="true"]::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-1px;
+  height:2.5px;
+  background:#0a548d;
+}
+.tunnel-lab #wp-curve,
+.tunnel-lab #sf-curve{
+  color:#4c637b;
+  width:100%;
+  max-height:225px;
+  margin:0;
+}
+.tunnel-lab #wp-curve .grid,
+.tunnel-lab #sf-curve .grid{
+  color:#cfdbe8;
+}
+.tunnel-lab #wp-expect,
+.tunnel-lab #sf-gamma{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.62rem;
+  font-weight:600;
+  color:#0a548d;
+  font-variant-numeric:tabular-nums;
+}
+.tunnel-meta{
+  font-size:.84rem;
+  color:#566d85;
+  font-variant-numeric:tabular-nums;
+}
+.tunnel-plot{
+  background:#fff;
+  border:1px solid #dce5ef;
+  border-radius:3px;
+  padding:1rem 1.15rem .75rem;
+}
+.tunnel-plot-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  font-size:.86rem;
+  font-weight:600;
+  color:#2b4159;
+  margin-bottom:.45rem;
+}
+.tunnel-plot-head > span:first-child{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  flex-wrap:wrap;
+}
+.tunnel-note{
+  font-size:.82rem;
+  font-weight:500;
+  color:#526a82;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+math{
+  font-family:"STIX Two Math","Latin Modern Math","Cambria Math","STIXGeneral","Times New Roman",serif;
+  font-weight:400;
+  font-style:normal;
+  font-size:1.06em;
+  line-height:1.15;
+  color:inherit;
+}
+.tunnel-plot-head math{
+  font-size:1.02rem;
+  color:#132a42;
+}
+.tunnel-note math{
+  font-size:.92rem;
+  color:#425b75;
+}
+.tunnel-desc math{
+  font-size:1.02em;
+  color:#1f364e;
+}
+.tunnel-readout math,
+.parameter label math,
+.tunnel-meta math{
+  font-size:1.04em;
+}
+.equations{
+  display:grid;
+  gap:.7rem;
+  margin:1rem 0;
+}
+.equations > div{
+  display:grid;
+  grid-template-columns:5.5rem minmax(0,1fr);
+  align-items:center;
+  gap:1rem;
+  padding:.55rem .85rem;
+  background:#f7fafe;
+  border-left:2.5px solid #cbd8e6;
+}
+.equations math{
+  font-size:1.08rem;
+  color:#10263d;
+}
+.svg-math{
+  font-family:"STIX Two Text","STIXGeneral","Cambria Math","Times New Roman",Georgia,serif;
+}
+.svg-math-it{
+  font-family:"STIX Two Text","STIXGeneral","Cambria Math","Times New Roman",Georgia,serif;
+  font-style:italic;
+}
+.tunnel-lab #curve{
+  color:#4c637b;
+  max-height:225px;
+  margin:0;
+}
+.tunnel-lab #curve .grid{
+  color:#cfdbe8;
+}
+.tunnel-controls{
+  display:flex;
+  flex-direction:column;
+  gap:1.1rem;
+}
+.tunnel-desc{
+  font-size:.94rem;
+  line-height:1.75;
+  color:#3f546b;
+}
+.tunnel-readout{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  padding:.75rem 0;
+  border-top:1px solid #d7e2ee;
+  border-bottom:1px solid #d7e2ee;
+  font-size:.95rem;
+  color:#2d435a;
+}
+.tunnel-lab #transmission{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.62rem;
+  font-weight:600;
+  color:#0a548d;
+  font-variant-numeric:tabular-nums;
+}
+.tunnel-sliders{
+  display:grid;
+  gap:.55rem;
+}
+.tunnel-lab .parameter{
+  color:#283e54;
+  font-size:.92rem;
+}
+.tunnel-lab .parameter input{
+  accent-color:#0a548d;
+}
+.tunnel-lab .parameter output{
+  color:#0a548d;
+  font-weight:600;
+}
+.tunnel-actions{
+  display:flex;
+  align-items:center;
+  gap:1.4rem;
+  padding-top:.2rem;
+}
+.tunnel-actions button{
+  font-size:.9rem;
+  font-weight:580;
+  color:#0a548d;
+  text-decoration:underline;
+  text-underline-offset:.22em;
+  text-decoration-color:rgba(10,84,141,.38);
+  min-height:32px;
+}
+.tunnel-actions button:hover{
+  color:#063a64;
+  text-decoration-color:#063a64;
+}
+@media(max-width:900px){
+  .tunnel-lab{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:760px){
+  .course-grid{grid-template-columns:1fr;gap:24px}
+}

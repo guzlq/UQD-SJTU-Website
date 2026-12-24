@@ -259,6 +259,144 @@ function transmission(energy, width) {
     if(+width.value!==.5)p.set('width',width.value);
   };
   }
+
+  // Interactive lab tabs + Wave-packet & Strong-field barrier demos
+  const labTabs = all('.lab-tabs [role="tab"]');
+  if (labTabs.length) {
+    let wpRaf = 0;
+    const stopWp = () => {
+      if (wpRaf) { cancelAnimationFrame(wpRaf); wpRaf = 0; }
+      const btn = $('#wp-play');
+      if (btn) btn.textContent = t('播放演化', 'Play evolution');
+    };
+    labTabs.forEach(tab => tab.addEventListener('click', () => {
+      stopWp();
+      labTabs.forEach(tb => {
+        const active = tb === tab;
+        tb.setAttribute('aria-selected', String(active));
+        const panel = document.getElementById(tb.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !active;
+      });
+    }));
+
+    // Lab 02: 1D infinite square well two-state wave packet
+    const wpN2 = $('#wp-n2'), wpTime = $('#wp-time');
+    if (wpN2 && wpTime) {
+      function drawWavePacket() {
+        const n2 = Number(wpN2.value), phi = Number(wpTime.value);
+        const N = 220;
+        const pts = [];
+        let sumX = 0, sumP = 0;
+        for (let i = 0; i <= N; i++) {
+          const u = i / N;
+          const p1 = Math.SQRT2 * Math.sin(Math.PI * u);
+          const p2 = Math.SQRT2 * Math.sin(n2 * Math.PI * u);
+          const prob = 0.5 * (p1 * p1 + p2 * p2 + 2 * p1 * p2 * Math.cos(phi));
+          sumX += u * prob;
+          sumP += prob;
+          const sx = 29 + 337 * u;
+          const sy = 116 - Math.min(prob, 4.2) * 23.5;
+          pts.push([sx, sy]);
+        }
+        const dLine = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
+        $('#wp-trace').setAttribute('d', dLine);
+        $('#wp-fill').setAttribute('d', `${dLine} L366 116 L29 116 Z`);
+        const meanU = sumP > 0 ? sumX / sumP : 0.5;
+        const meanX = (29 + 337 * meanU).toFixed(2);
+        $('#wp-mean').setAttribute('x1', meanX);
+        $('#wp-mean').setAttribute('x2', meanX);
+        $('#wp-mean-dot').setAttribute('cx', meanX);
+        $('#wp-expect').value = meanU.toFixed(2);
+        $('#wp-n2-output').innerHTML = `<math><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><mn>${n2}</mn></math>`;
+        $('#wp-states').innerHTML = `<math><msub><mi>n</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="0.3em"/><msub><mi>n</mi><mn>2</mn></msub><mo>=</mo><mn>${n2}</mn></math>`;
+        $('#wp-time-output').innerHTML = `<math><mn>${(phi / Math.PI).toFixed(2)}</mn><mspace width="0.16em"/><mi>π</mi></math>`;
+      }
+      wpN2.addEventListener('input', drawWavePacket);
+      wpTime.addEventListener('input', () => { stopWp(); drawWavePacket(); });
+      $('#wp-play').addEventListener('click', () => {
+        if (wpRaf) { stopWp(); return; }
+        $('#wp-play').textContent = t('暂停演化', 'Pause');
+        let last = performance.now();
+        const step = now => {
+          const dt = Math.min(0.05, (now - last) / 1000);
+          last = now;
+          const next = (Number(wpTime.value) + dt * 2.1) % (2 * Math.PI);
+          wpTime.value = next.toFixed(2);
+          drawWavePacket();
+          wpRaf = requestAnimationFrame(step);
+        };
+        wpRaf = requestAnimationFrame(step);
+      });
+      $('#wp-reset').addEventListener('click', () => {
+        stopWp(); wpN2.value = 2; wpTime.value = 0; drawWavePacket();
+      });
+      drawWavePacket();
+    }
+
+    // Lab 03: Strong-field Coulomb barrier suppression & Keldysh parameter
+    const sfField = $('#sf-field'), sfIp = $('#sf-ip');
+    if (sfField && sfIp) {
+      function drawStrongField() {
+        const F = Number(sfField.value); // a.u.
+        const IpEv = Number(sfIp.value);
+        const Ip = IpEv / 27.2114;       // a.u.
+        const omega = 0.05695;           // 800 nm in a.u.
+        const gamma = omega * Math.sqrt(2 * Ip) / F;
+        const Fobi = (Ip * Ip) / 4;
+        const intensity = 3.5094e2 * F * F; // in 10^14 W/cm^2
+        const aSoft = 1.25;
+        // Map x in [-10, 22] a.u. -> [29, 366], V in [-1.35, 0.35] a.u. -> [116, 14]
+        const mapX = x => 29 + ((x + 10) / 32) * 337;
+        const mapY = v => 36 - v * 62;
+        const clampY = y => Math.max(12, Math.min(116, y));
+        const N = 260;
+        const pts = [];
+        const barrierPts = [];
+        const ipY = clampY(mapY(-Ip));
+        for (let i = 0; i <= N; i++) {
+          const x = -10 + (32 * i) / N;
+          const V = -1 / Math.sqrt(x * x + aSoft * aSoft) - F * x;
+          const sx = mapX(x);
+          const sy = clampY(mapY(V));
+          pts.push([sx, sy]);
+          if (x > 0 && V > -Ip) {
+            barrierPts.push([sx, sy]);
+          }
+        }
+        $('#sf-trace').setAttribute('d', pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' '));
+        $('#sf-ip-line').setAttribute('y1', ipY.toFixed(2));
+        $('#sf-ip-line').setAttribute('y2', ipY.toFixed(2));
+        $('#sf-ip-label').setAttribute('y', (ipY - 5).toFixed(2));
+        if (barrierPts.length > 2) {
+          const firstX = barrierPts[0][0].toFixed(2);
+          const lastX = barrierPts[barrierPts.length - 1][0].toFixed(2);
+          const topD = barrierPts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
+          $('#sf-barrier').setAttribute('d', `${topD} L${lastX} ${ipY.toFixed(2)} L${firstX} ${ipY.toFixed(2)} Z`);
+        } else {
+          $('#sf-barrier').setAttribute('d', '');
+        }
+        $('#sf-gamma').value = gamma.toFixed(2);
+        $('#sf-field-output').value = `${F.toFixed(3)} a.u.`;
+        $('#sf-ip-output').value = `${IpEv.toFixed(1)} eV`;
+        $('#sf-intensity').innerHTML = t(
+          `峰值光强 <math><mi>I</mi><mo>≈</mo><mn>${intensity.toFixed(2)}</mn><mo>×</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width="0.25em"/><msup><mtext>W/cm</mtext><mn>2</mn></msup></math>`,
+          `Peak intensity <math><mi>I</mi><mo>≈</mo><mn>${intensity.toFixed(2)}</mn><mo>×</mo><msup><mn>10</mn><mn>14</mn></msup><mspace width="0.25em"/><msup><mtext>W/cm</mtext><mn>2</mn></msup></math>`
+        );
+        const regimeHtml = F >= Fobi
+          ? t('过垒电离 (OBI)', 'Over-the-barrier')
+          : (gamma <= 1
+            ? t('隧穿电离 (<math><mi>γ</mi><mo>≤</mo><mn>1</mn></math>)', 'Tunneling (<math><mi>γ</mi><mo>≤</mo><mn>1</mn></math>)')
+            : t('多光子电离 (<math><mi>γ</mi><mo>&gt;</mo><mn>1</mn></math>)', 'Multiphoton (<math><mi>γ</mi><mo>&gt;</mo><mn>1</mn></math>)'));
+        $('#sf-regime').innerHTML = regimeHtml;
+      }
+      sfField.addEventListener('input', drawStrongField);
+      sfIp.addEventListener('input', drawStrongField);
+      $('#sf-reset').addEventListener('click', () => {
+        sfField.value = 0.065; sfIp.value = 15.8; drawStrongField();
+      });
+      drawStrongField();
+    }
+  }
   langLinks.forEach(link=>{
     const target=link.getAttribute('href');
     const update=()=>{
