@@ -48,7 +48,13 @@ function transmission(energy, width) {
   const previous=$('#previous-page'),next=$('#next-page'),pageSelect=$('#choose-page');
   const more=$('.show-all'),clear=$('#clear'),pager=$('.paper-pager');
   const perPage=6;
-  const aliases=new Map(filters.map(b=>[b.dataset.author,b.dataset.alias || '']));
+  const aliases=new Map([
+    ['all',''],
+    ['feng-he','何峰 Feng He'],
+    ['yang-li','李洋 Yang Li'],
+    ['pei-lun-he','何沛伦 Pei-Lun He'],
+    ...filters.map(b=>[b.dataset.author,b.dataset.alias || '']),
+  ]);
   let author='all',page=1,expanded=false;
   const normalize=value=>value.normalize('NFKC').toLowerCase().replace(/[\-\u2010-\u2015]/g,' ').replace(/\s+/g,' ').trim();
   const rows=papers.map(row=>{
@@ -66,7 +72,7 @@ function transmission(energy, width) {
     }
     query.value=(params.get('q') || '').slice(0,150);
     expanded=params.get('list')==='full';
-    joint.checked=params.get('joint')==='1';
+    if(joint) joint.checked=params.get('joint')==='1';
     page=Math.max(1,parseInt(params.get('page'),10)||1);
   }
   function selections() {
@@ -74,7 +80,7 @@ function transmission(energy, width) {
     if(author!=='all') params.set('author',author);
     if(topic.value!=='all') params.set('topic',topic.value);
     if(year.value!=='all') params.set('year',year.value);
-    if(joint.checked) params.set('joint','1');
+    if(joint && joint.checked) params.set('joint','1');
     if(query.value.trim()) params.set('q',query.value.trim());
     if(expanded) params.set('list','full');
     else if(page>1) params.set('page',page);
@@ -100,7 +106,7 @@ function transmission(energy, width) {
       (author==='all'||p.authors.includes(author)) &&
       (topic.value==='all'||p.topics.includes(topic.value)) &&
       (year.value==='all'||p.year===year.value) &&
-      (!joint.checked || p.authors.length>=2) &&
+      (!(joint && joint.checked) || p.authors.length>=2) &&
       words.every(word=>p.search.includes(word))
     );
     const size=matches.length;
@@ -122,7 +128,7 @@ function transmission(energy, width) {
     pageSelect.value=String(page);
     more.textContent=expanded?t('分页浏览','Paginate'):t('展开全部','Show all');
     more.setAttribute('aria-expanded',String(expanded));
-    clear.hidden=author==='all'&&topic.value==='all'&&year.value==='all'&&!joint.checked&&!words.length;
+    clear.hidden=author==='all'&&topic.value==='all'&&year.value==='all'&&!(joint && joint.checked)&&!words.length;
     $('#results-count').textContent=size===0?t('0 篇','0 papers'):t(`第 ${start+1}–${start+shown.size} 篇，共 ${size} 篇`,`${start+1}–${start+shown.size} of ${size}`);
   }
   function updateFilters(){
@@ -142,7 +148,7 @@ function transmission(energy, width) {
   restore(url);
   showPapers();
   filters.forEach(button=>button.addEventListener('click',()=>{ author=button.dataset.author; updateFilters(); }));
-  for(const control of [year,topic,joint])control.addEventListener('change',updateFilters);
+  for(const control of [year,topic,joint].filter(Boolean))control.addEventListener('change',updateFilters);
   query.addEventListener('input',updateFilters);
   clear.addEventListener('click',()=>{restore(new URLSearchParams());updateFilters();query.focus({preventScroll:true});});
   previous.addEventListener('click',()=>navigatePage(page-1));

@@ -62,3 +62,7 @@ Original academic content and illustrations are preserved from the supplied expo
 ## V9
 - Curated `publications.html` and `publications-en.html` to 44 peer-reviewed journal papers (2018–2026) with group faculty (Feng He, Yang Li, Pei-Lun He) as senior/last author, including 26 newly added 2018–2026 articles verified via ORCID/Crossref with bilingual summaries and 41 official APS / Nature Portfolio / IOPscience / arXiv result figures under `assets/publications/` (2.0 MB total).
 - Synchronized faculty paper counts across `team.html`, `team-en.html`, `publications.html`, and `publications-en.html` (44 total: Feng He 41, Yang Li 16, Pei-Lun He 5), updated the year filter to 2018–2026, and refreshed the bilingual homepage (`index.html`, `en.html`) with the three newest 2026 senior-author papers and their official APS figures.
+
+## V10
+- Simplified the bilingual publications UI (`publications.html`, `publications-en.html`, `site.js`) by removing the scope paragraph, author tab filter bar, group-coauthorship checkbox, inline figure credit captions beneath thumbnails, and trailing year suffix on topic kickers (while preserving `?author=` URL filtering from team links and source attribution inside the full-size figure lightbox).
+- Removed numeric paper counts from the faculty "Papers / 代表论文" links on `team.html` and `team-en.html`.
