@@ -17,19 +17,19 @@ END = "    <!-- recent-publications:end -->"
 # Curated visual assets are keyed by DOI, not by their position on the homepage.
 # Only include a figure after its source and article identity have been checked.
 FIGURES = {
-    "10.1103/qygr-6xcg": {
-        "image": "assets/publications/photon-statistics-hust.png",
-        "width": 835, "height": 547,
-        "source": "https://news.hust.edu.cn/info/1003/59777.htm",
+    "10.1103/439q-t2h3": {
+        "image": "assets/publications/aps-439q-t2h3-fig1.jpg",
+        "width": 920, "height": 477,
+        "source": "https://journals.aps.org/prd/abstract/10.1103/439q-t2h3",
         "zh": {
-            "alt": "经典与非经典探测光驱动的阿秒光电子干涉对比示意图",
-            "caption": "不同光子统计的探测光使光电子干涉出现额外的时间延迟。",
-            "credit": "研究示意图 · 华中科技大学新闻网，图 1",
+            "alt": "强电磁场中类轴子粒子衰变为自旋极化正负电子对的动力学示意图与能谱分布",
+            "caption": "强电磁场中类轴子粒子衰变为正负电子对的自旋分辨动力学过程。",
+            "credit": "论文原图 · Mao et al., Fig. 1 · © 2026 APS",
         },
         "en": {
-            "alt": "Comparison of attosecond photoelectron interferometry driven by classical and nonclassical probe light",
-            "caption": "Photon statistics of the probe light introduce an additional delay in photoelectron interferometry.",
-            "credit": "Research illustration · HUST News, Fig. 1",
+            "alt": "Spin-resolved decay of axionlike particles into electron-positron pairs in strong electromagnetic fields",
+            "caption": "Spin-resolved decay dynamics of axionlike particles into electron-positron pairs in strong fields.",
+            "credit": "Original figure · Mao et al., Fig. 1 · © 2026 APS",
         },
     },
     "10.1103/ggyg-2vr9": {
@@ -150,7 +150,7 @@ def render(records, publication_page, language):
               <div class="recent-topic-visual">{topic_html}</div>
               <p class="recent-figure-note">{label}</p>
             </div>'''
-        journal = row["journal"].replace("Physical Review Letters", "Phys. Rev. Lett.").replace("Physical Review A", "Phys. Rev. A")
+        journal = row["journal"].replace("Physical Review Letters", "Phys. Rev. Lett.").replace("Physical Review A", "Phys. Rev. A").replace("Physical Review D", "Phys. Rev. D")
         title_text = escape(re.sub(r"<[^>]+>", "", row["title"]), quote=True)
         cards.append(f'''          <article class="recent-paper">{figure_html}
             <div class="recent-paper-body">

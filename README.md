@@ -58,3 +58,7 @@ Original academic content and illustrations are preserved from the supplied expo
 ## V8
 - Added 12 additional current group members to `team.html` and `team-en.html` with optimized 4:5 portraits in `assets/members/`, expanding the team roster to 32 members across 7 sections: Faculty (3), Postdoctoral Fellows (4), Visiting Scholars (1), Graduate Students (8, ordered by cohort year 2021–2026), Undergraduate Students (2), Former Postdoctoral Fellows (2), and Alumni (12).
 - Streamlined inner page banners across all bilingual pages by removing the redundant group-name pill and team anchor button bar, and removed repeated role labels beneath Postdoctoral Fellows, Visiting Scholars, and Former Postdoctoral Fellows portraits.
+
+## V9
+- Curated `publications.html` and `publications-en.html` to 44 peer-reviewed journal papers (2018–2026) with group faculty (Feng He, Yang Li, Pei-Lun He) as senior/last author, including 26 newly added 2018–2026 articles verified via ORCID/Crossref with bilingual summaries and 33 official APS/Nature Portfolio result figures under `assets/publications/` (1.5 MB total).
+- Synchronized faculty paper counts across `team.html`, `team-en.html`, `publications.html`, and `publications-en.html` (44 total: Feng He 41, Yang Li 16, Pei-Lun He 5), updated the year filter to 2018–2026, and refreshed the bilingual homepage (`index.html`, `en.html`) with the three newest 2026 senior-author papers and their official APS figures.
