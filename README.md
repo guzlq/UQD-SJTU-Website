@@ -105,3 +105,6 @@ Original academic content and illustrations are preserved from the supplied expo
 
 ## V20
 - Simplified the recent publication cards on the bilingual homepage (`index.html`, `en.html`, `site.css`, `scripts/update_home_publications.py`) by removing the inline figure credit captions beneath the thumbnails and the `↗` arrow on journal citations, while fixing nested `<a>` markup so journal references align cleanly on a single line at the bottom right of each card.
+
+## V21
+- Streamlined the inline action links across all 91 entries on `publications.html` and `publications-en.html`: shortened `阅读原文 (DOI) ↗` / `Read article (DOI) ↗` to `阅读原文 ↗` / `Read article ↗` and removed the redundant `查看结果图` / `View figure` text button (clicking any thumbnail still opens the full-size figure preview lightbox).
