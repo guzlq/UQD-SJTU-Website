@@ -102,3 +102,6 @@ Original academic content and illustrations are preserved from the supplied expo
 
 ## V19
 - Redesigned `contact.html` and `contact-en.html` (`site.css`) into a balanced two-column layout: a faculty contact directory on the left featuring 4:5 portraits, aligned research directions, office room numbers, clickable emails, and copy buttons, paired with a quiet light-slate sidebar on the right for the mailing address, telephone, and prospective member inquiries.
+
+## V20
+- Simplified the recent publication cards on the bilingual homepage (`index.html`, `en.html`, `site.css`, `scripts/update_home_publications.py`) by removing the inline figure credit captions beneath the thumbnails and the `↗` arrow on journal citations, while fixing nested `<a>` markup so journal references align cleanly on a single line at the bottom right of each card.

@@ -119,9 +119,6 @@ def render(records, publication_page, language):
               <a class="recent-figure-image" href="{imgpath}" target="_blank" rel="noopener noreferrer" aria-label="{enlarge}: {alt}">
                 <img src="{imgpath}" width="{visual["width"]}" height="{visual["height"]}" loading="lazy" decoding="async" alt="{alt}">
               </a>
-              <figcaption title="{caption}">
-                <a class="recent-figure-credit" href="{source}" target="_blank" rel="noopener noreferrer">{credit}<span aria-hidden="true"> ↗</span></a>
-              </figcaption>
             </figure>'''
         else:
             topic = TOPICS.get(row["doi"])
@@ -150,12 +147,13 @@ def render(records, publication_page, language):
               <div class="recent-topic-visual">{topic_html}</div>
               <p class="recent-figure-note">{label}</p>
             </div>'''
-        journal = row["journal"].replace("Physical Review Letters", "Phys. Rev. Lett.").replace("Physical Review A", "Phys. Rev. A").replace("Physical Review D", "Phys. Rev. D")
+        journal_raw = re.sub(r"</?(?:a|span)\b[^>]*>", "", row["journal"]).strip()
+        journal = journal_raw.replace("Physical Review Letters", "Phys. Rev. Lett.").replace("Physical Review A", "Phys. Rev. A").replace("Physical Review D", "Phys. Rev. D")
         title_text = escape(re.sub(r"<[^>]+>", "", row["title"]), quote=True)
         cards.append(f'''          <article class="recent-paper">{figure_html}
             <div class="recent-paper-body">
               <h3 lang="en"><a href="{href}" title="{title_text}">{row["title"]}</a></h3>
-              <a class="recent-journal" href="{doiurl}" target="_blank" rel="noopener noreferrer" aria-label="{external}: {escape(row["doi"], quote=True)}" lang="en">{journal}<span aria-hidden="true">↗</span></a>
+              <a class="recent-journal" href="{doiurl}" target="_blank" rel="noopener noreferrer" aria-label="{external}: {escape(row["doi"], quote=True)}" lang="en">{journal}</a>
             </div>
           </article>''')
     return f'''{START}

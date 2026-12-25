@@ -558,10 +558,10 @@ main:focus{outline:none}
 .recent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.65vw,26px);align-items:stretch}
 .recent-paper{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e0e6ed;border-radius:8px;overflow:hidden;box-shadow:0 5px 20px #17335112;transition:box-shadow .2s,border-color .2s,transform .2s}
 .recent-paper:hover{border-color:#abc0d7;box-shadow:0 9px 25px #17335120;transform:translateY(-2px)}
-/* Each media area has the same 3:2 frame, including unobtrusive attribution. */
-.recent-figure{display:grid;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:3/2;min-width:0;min-height:0;margin:0;background:#fff}
-.recent-figure-image,.recent-topic-visual{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
-.recent-figure-image{padding:clamp(7px,.8vw,12px);cursor:zoom-in}
+/* Each media area has the same 3:2 frame. */
+.recent-figure{display:flex;flex-direction:column;aspect-ratio:3/2;min-width:0;min-height:0;margin:0;background:#fff}
+.recent-figure-image,.recent-topic-visual{display:flex;flex:1;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+.recent-figure-image{padding:clamp(10px,1vw,14px);cursor:zoom-in}
 .recent-figure-image img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;transition:opacity .2s}
 .recent-figure-image:hover img{opacity:.9}
 .recent-figure-image:focus-visible{outline-offset:-4px}
@@ -577,7 +577,7 @@ main:focus{outline:none}
 .recent-paper h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .recent-paper h3 a:hover{text-decoration:underline;text-underline-offset:3px}
 .recent-paper-body a:focus-visible{outline-color:#a3e2ff}
-.recent-journal{display:flex;align-items:baseline;justify-content:flex-end;flex-wrap:wrap;gap:.32rem;color:#e0edfb;font-size:clamp(.75rem,.92vw,.86rem);line-height:1.4;text-align:right;font-weight:500;margin-top:auto}
+.recent-journal{display:inline-block;align-self:flex-end;color:#e0edfb;font-size:clamp(.75rem,.92vw,.86rem);line-height:1.4;text-align:right;font-weight:500;margin-top:auto}
 .recent-journal b{font-weight:600}
 .recent-journal:hover{color:white;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:960px){
