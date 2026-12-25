@@ -88,3 +88,7 @@ Original academic content and illustrations are preserved from the supplied expo
 - Expanded `publications.html` and `publications-en.html` from 2018–2026 (44 papers) to **2010–2026 (95 peer-reviewed journal papers)** covering senior/last-author works by Feng He, Yang Li, and Pei-Lun He as well as first-author papers by faculty and SJTU/co-authored group members (`feng-he`: 79, `yang-li`: 23, `pei-lun-he`: 19), verified via ORCID, OpenAlex, and Crossref.
 - Expanded the year filter dropdown to `2026–2010`, updated homepage publication totals (`index.html`, `en.html`), aligned `Lu-Ning Li`'s published English name on `team.html` and `team-en.html`, and attached 38 additional official result figures under `assets/publications/` (reaching **79 / 95 papers** with original figures, 3.3 MB total, zero orphaned assets).
 - Prepared the repository for direct static deployment on GitHub Pages by adding `.nojekyll` and `.gitignore`.
+
+## V16
+- Achieved **100% official figure coverage (91 / 91 papers)** across `publications.html` and `publications-en.html` (4.38 MB total under `assets/publications/`, zero missing or unused assets): removed the 4 *Acta Physica Sinica* entries, added the official workflow diagram for `QPC-TDSE` (`10.1016/j.cpc.2023.108787`), and extracted high-resolution Figure 1 graphics from the remaining 11 journal PDFs (*J. Phys. Chem. A*, *Opt. Express*, *J. Opt. Soc. Am. B*, *Phys. Scr.*, *J. Mod. Opt.*).
+- Synchronized total publication counts to 91 on `index.html` and `en.html`.
