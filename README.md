@@ -79,3 +79,7 @@ Original academic content and illustrations are preserved from the supplied expo
 ## V13
 - Removed `超快量子动力学研究组` from the bilingual homepage hero (`index.html`, `en.html`), keeping `Ultrafast Quantum Dynamics Group` as the primary hero heading.
 - Redesigned `contact.html` and `contact-en.html` (`site.css`) into a pure-white stacked academic editorial layout matching the rest of the site: a full-width hairline-divided Faculty Contacts list above a full-width Mailing Address section with left-accented address and telephone blocks.
+
+## V14
+- Updated `team.html` and `team-en.html`: corrected Xiangyu Lu's Chinese name to `陆翔宇`, and expanded the Alumni section to 14 members by adding `何沛伦` (`Pei-Lun He`, Ph.D. 2020) and `李鲁宁` (`Luning Li`, Ph.D. 2017) with a minimalist academic vector avatar placeholder (`assets/members/avatar-placeholder.svg`).
+- Synchronized Yang Li's title on `contact.html` and `contact-en.html` to `副研究员` / `Associate Research Fellow` to match the team roster.
