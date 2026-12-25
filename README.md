@@ -96,3 +96,6 @@ Original academic content and illustrations are preserved from the supplied expo
 ## V17
 - Consolidated `research.html` and `research-en.html` into three orthogonal, non-overlapping research pillars aligned with the group's core physics and faculty expertise: **Strong-Field Atomic & Molecular Physics** (`strong-field`), **Many-Electron Dynamics & Ab Initio Methods** (`many-electron`), and **Beyond-Dipole Physics & Strong-Field QED** (`qed`), paired with three flagship published figures (*Light: Sci. Appl.* 2023, *Light: Sci. Appl.* 2026, *Nat. Commun.* 2025) and bilingual eyebrows without duplicate English headers.
 - Reclassified all 91 papers and synchronized `#topic-filter` dropdowns and paper kickers across `publications.html` and `publications-en.html` so each research pillar links 1-to-1 with its publication filter (`strong-field`: 80, `many-electron`: 19, `qed`: 13).
+
+## V18
+- Removed the bottom copyright/disclaimer row (`.fine`) from the site footer across all 12 bilingual HTML pages and balanced `.site-footer` vertical spacing in `site.css`.

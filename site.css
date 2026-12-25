@@ -530,16 +530,14 @@ main:focus{outline:none}
 .page-home #home::after{background:linear-gradient(90deg,#020f26e6 0%,#06152eaf 35%,#06152e31 70%),linear-gradient(0deg,#020e2566,transparent 32%)}
 .byline a{color:#a3e2ff;font-weight:550;letter-spacing:.075em;line-height:1.5;position:relative}
 .byline a:hover{color:white;text-decoration:underline;text-underline-offset:.34em}
-.site-footer{padding:1.6rem 0 1.4rem}
-.site-footer .footbar{margin:0 0 1.15rem}
-.site-footer .fine{padding-top:1rem;border-top:1px solid #ffffff24}
+.site-footer{padding:1.5rem 0}
+.site-footer .footbar{margin:0}
 @media(max-width:760px){
   .page-banner{padding:calc(var(--nav) + 30px) 0 30px}
   .page-banner h1,html[lang="en"] .page-banner h1{font-size:2.45rem}
   .page-inner .contact-body{grid-template-columns:1fr}
   .page-home #home{min-height:max(620px,calc(100svh - 85px))}
   .page-home #home::after{background:linear-gradient(90deg,#020e25e6,#06152e9c 85%),linear-gradient(0deg,#020e25,transparent 45%)}
-  .site-footer .footbar{margin-bottom:.8rem}
 }
 @media print{
   .page-banner{padding:1rem 0;background:white;color:#071c38}
