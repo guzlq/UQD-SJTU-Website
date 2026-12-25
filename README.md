@@ -99,3 +99,6 @@ Original academic content and illustrations are preserved from the supplied expo
 
 ## V18
 - Removed the bottom copyright/disclaimer row (`.fine`) from the site footer across all 12 bilingual HTML pages and balanced `.site-footer` vertical spacing in `site.css`.
+
+## V19
+- Redesigned `contact.html` and `contact-en.html` (`site.css`) into a balanced two-column layout: a faculty contact directory on the left featuring 4:5 portraits, aligned research directions, office room numbers, clickable emails, and copy buttons, paired with a quiet light-slate sidebar on the right for the mailing address, telephone, and prospective member inquiries.
