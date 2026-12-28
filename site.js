@@ -410,4 +410,49 @@ function transmission(energy, width) {
       else update();
     });
   });
+
+  // Homepage 2D TDSE wave-packet animation pause/play toggle
+  const animImg = $('#hero-anim-img');
+  if (animImg) {
+    const freezeCanvas = $('#hero-anim-freeze');
+    const toggleBtn = $('#hero-sim-toggle');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let paused = false;
+
+    function captureFreeze() {
+      if (!freezeCanvas || !animImg.naturalWidth) return;
+      freezeCanvas.width = animImg.naturalWidth;
+      freezeCanvas.height = animImg.naturalHeight;
+      const ctx = freezeCanvas.getContext('2d');
+      if (ctx) {
+        ctx.clearRect(0, 0, freezeCanvas.width, freezeCanvas.height);
+        ctx.drawImage(animImg, 0, 0);
+      }
+    }
+
+    function setPaused(next) {
+      paused = next;
+      if (paused) {
+        captureFreeze();
+        animImg.hidden = true;
+        if (freezeCanvas) freezeCanvas.hidden = false;
+      } else {
+        if (freezeCanvas) freezeCanvas.hidden = true;
+        animImg.hidden = false;
+      }
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', String(paused));
+        toggleBtn.setAttribute('aria-label', paused ? t('播放二维 TDSE 动画', 'Play 2D TDSE animation') : t('暂停二维 TDSE 动画', 'Pause 2D TDSE animation'));
+      }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => setPaused(!paused));
+    }
+
+    if (reducedMotion) {
+      if (animImg.complete) setPaused(true);
+      else animImg.addEventListener('load', () => setPaused(true), { once: true });
+    }
+  }
 })();

@@ -108,3 +108,8 @@ Original academic content and illustrations are preserved from the supplied expo
 
 ## V21
 - Streamlined the inline action links across all 91 entries on `publications.html` and `publications-en.html`: shortened `阅读原文 (DOI) ↗` / `Read article (DOI) ↗` to `阅读原文 ↗` / `Read article ↗` and removed the redundant `查看结果图` / `View figure` text button (clicking any thumbnail still opens the full-size figure preview lightbox).
+
+## V22
+- Removed the 2010 year cutoff on `publications.html` and `publications-en.html` while keeping the faculty/group-member authorship criteria, adding 12 pre-2010 journal papers (**2003–2026, 103 papers total**), expanding the `#year-filter` dropdown through `2003`, updating homepage total counts, and adding 3 official APS figures under `assets/publications/` (94 / 103 papers with original figures; remaining 9 older 2003–2009 subscription-journal papers display understated `.paper-monograph` plates).
+- Added Prof. Feng He's real 2D TDSE electron wave-packet simulation (`assets/hero-tdse.webp`, 574 KB, recolored to a deep-navy / electric-blue / cyan / warm-gold scientific palette) to the bilingual homepage hero (`index.html`, `en.html`, `site.css`, `site.js`) with radial edge feathering, `screen` blending, and a minimalist bottom-right pause/play toggle that respects `prefers-reduced-motion`.
+- Replaced the hero and inner-page banner background across all 12 bilingual pages (`index.html`, `en.html`, `site.css`) with a unified custom deep-navy ultrafast optical wavefield backdrop (`assets/hero-bg.jpg`, 83 KB).

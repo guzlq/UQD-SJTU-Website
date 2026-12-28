@@ -502,7 +502,7 @@ main{flex:1;min-width:0}
 main:focus{outline:none}
 .page-inner #mast{background:#04142dfc;border-bottom:1px solid #55759a45}
 .page-banner{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#071b36;padding:calc(var(--nav) + clamp(36px,4.8vw,82px)) 0 clamp(36px,4.5vw,76px)}
-.page-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#021128 10%,#061a32de 54%,#061a32a8),url("assets/wavepacket.jpg") center 54%/cover}
+.page-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#021128 10%,#061a32cc 54%,#061a3266),url("assets/hero-bg.jpg") right 56%/cover}
 .page-banner .wrap{max-width:1330px}
 .page-brand{font-size:clamp(.875rem,1.04vw,1.03rem);font-weight:550;letter-spacing:.075em;color:#a8d9f1;margin-bottom:1rem}
 .page-banner h1,html[lang="en"] .page-banner h1{font-size:clamp(2.3rem,3.55vw,3.75rem);font-weight:650;line-height:1.22;letter-spacing:-.018em;text-shadow:none}
@@ -728,9 +728,9 @@ nav a::after{
 }
 .page-banner::before{
   background:
-    radial-gradient(ellipse 55% 85% at 88% 20%,rgba(28,118,224,.26),transparent 70%),
-    linear-gradient(90deg,#021128 8%,rgba(5,24,52,.88) 56%,rgba(6,26,50,.66) 100%),
-    url("assets/wavepacket.jpg") center 54%/cover;
+    radial-gradient(ellipse 55% 85% at 88% 20%,rgba(28,118,224,.18),transparent 70%),
+    linear-gradient(90deg,#021128 6%,rgba(3,18,42,.74) 48%,rgba(3,18,42,.26) 100%),
+    url("assets/hero-bg.jpg") right 56%/cover;
 }
 .page-brand{
   display:inline-flex;
@@ -1880,4 +1880,82 @@ math{
 }
 @media(max-width:860px){
   .contact-shell{grid-template-columns:1fr;gap:32px}
+}
+
+/* V22 — Homepage 2D TDSE wave-packet animation + custom ultrafast optics backdrop */
+.page-home #home .cover{
+  opacity:.72;
+  object-position:50% 50%;
+}
+.hero-anim-stage{
+  position:absolute;
+  right:clamp(12px,3.6vw,64px);
+  top:52%;
+  transform:translateY(-50%);
+  width:min(48vw,660px);
+  aspect-ratio:16/9;
+  z-index:0;
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  -webkit-mask-image:radial-gradient(ellipse 66% 66% at 50% 50%,#000 44%,transparent 94%);
+  mask-image:radial-gradient(ellipse 66% 66% at 50% 50%,#000 44%,transparent 94%);
+}
+.hero-anim-img,.hero-anim-freeze{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  mix-blend-mode:screen;
+  opacity:.95;
+}
+.page-home #home .hero{
+  position:relative;
+  z-index:2;
+}
+.hero-sim-toggle{
+  position:absolute;
+  right:0;
+  bottom:-10px;
+  z-index:3;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:rgba(214,234,255,.82);
+  background:rgba(4,16,38,.56);
+  border:1px solid rgba(138,212,255,.22);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.hero-sim-toggle:hover{
+  color:#fff;
+  background:rgba(36,128,245,.34);
+  border-color:rgba(138,212,255,.48);
+}
+.hero-sim-toggle svg{
+  width:12px;
+  height:12px;
+}
+.hero-sim-toggle .sim-icon-play{display:none}
+.hero-sim-toggle[aria-pressed="true"] .sim-icon-pause{display:none}
+.hero-sim-toggle[aria-pressed="true"] .sim-icon-play{display:block}
+@media(max-width:960px){
+  .hero-anim-stage{
+    right:0;
+    left:0;
+    margin-inline:auto;
+    top:calc(var(--nav) + 12px);
+    transform:none;
+    width:min(92vw,520px);
+    opacity:.68;
+  }
+  .hero-sim-toggle{
+    position:static;
+    margin-top:1.4rem;
+  }
+}
+@media print{
+  .hero-anim-stage,.hero-sim-toggle{display:none}
 }
