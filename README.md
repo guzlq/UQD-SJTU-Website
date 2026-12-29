@@ -117,3 +117,6 @@ Original academic content and illustrations are preserved from the supplied expo
 ## V23
 - Achieved **100% official figure coverage (103 / 103 papers, 2003–2026)** across `publications.html` and `publications-en.html` by extracting and attaching crisp published result figures for all 9 remaining 2003–2009 journal articles (*Chin. Phys. B*, *J. Phys. B*, *Opt. Lett.*, *Phys. Plasmas*, *Commun. Theor. Phys.*, *Plasma Sci. Technol.*, *Phys. Rev. E*).
 - Slowed the homepage 2D TDSE electron wave-packet animation (`assets/hero-tdse.webp`) by ~1.75× while increasing frame density (124 frames at 72 ms/frame, ~8.9 s smooth loop) for a calmer, more legible visual pace.
+
+## V24
+- Updated `team.html` and `team-en.html`: corrected Yi-Jia Mao's cohort badge and portrait preview metadata to `2022 级博士` / `PhD Student · 2022`, and moved the Visiting Scholars (`访问学者`) section down to immediately precede Alumni (`往届毕业生`).
